@@ -9,6 +9,13 @@ const startTime = Date.now();
 
 const app = new Elysia()
   .get("/", () => "Monday Webhook Receiver is running!")
+  // Add a root handler for challenge that echoes whatever POSTed
+  .post("/", ({ body }) => {
+    if (body && typeof body === "object" && "challenge" in body) {
+      return body;
+    }
+    return { status: "ignored", message: "Use /webhook/monday for events" };
+  })
   .use(webhookRoute)
   .use(simulateRoute)
   .get("/health", () => {

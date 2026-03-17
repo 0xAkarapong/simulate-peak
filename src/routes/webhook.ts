@@ -17,9 +17,9 @@ export const webhookRoute = new Elysia().post(
     });
 
     // 2. Handle Challenge Handshake FIRST (as per PRD Section 16.1)
-    if (body && typeof body === 'object' && "challenge" in body) {
+    if (body && typeof body === "object" && "challenge" in body) {
       logger.challenge(`Echoing back challenge: ${body.challenge}`);
-      return { challenge: body.challenge };
+      return body;
     }
 
     // 3. Validate Secret Token for all other events
