@@ -57,6 +57,7 @@ This project is configured to be deployed as a Vercel Serverless Function using 
 1.  **Push your code** to a GitHub repository.
 2.  **Import the project** in the [Vercel Dashboard](https://vercel.com/new).
 3.  **Configure Environment Variables** in Vercel:
+    - `VERCEL`: `1` (Automatically set by Vercel, used to prevent `app.listen()`).
     - `WEBHOOK_SECRET_TOKEN`: Your secret token.
     - `MONDAY_API_TOKEN`: Your Monday.com API token.
 4.  **Deploy!** Vercel will automatically detect the configuration and deploy the app.

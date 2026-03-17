@@ -5,7 +5,9 @@
     "": {
       "name": "simulate-peak",
       "dependencies": {
+        "@sinclair/typebox": "^0.34.48",
         "elysia": "latest",
+        "openapi-types": "^12.1.3",
       },
       "devDependencies": {
         "bun-types": "latest",

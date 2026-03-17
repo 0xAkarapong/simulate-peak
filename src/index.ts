@@ -5,18 +5,22 @@ import { logger } from "./utils/logger";
 
 export const PORT = Number(process.env.PORT ?? 3000);
 
+const startTime = Date.now();
+
 const app = new Elysia()
   .use(webhookRoute)
   .use(simulateRoute)
   .get("/health", () => {
     return {
       status: "ok",
-      uptime: process.uptime(),
+      uptime: (Date.now() - startTime) / 1000,
       timestamp: new Date().toISOString(),
     };
   });
 
-if (typeof process !== "undefined" && !process.env.VERCEL) {
+const isVercel = process.env.VERCEL === '1' || !!process.env.VERCEL;
+
+if (!isVercel) {
   app.listen(PORT);
   logger.info(`🦊 Monday Webhook Receiver running at http://localhost:${PORT}`);
 }
