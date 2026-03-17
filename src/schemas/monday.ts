@@ -33,14 +33,9 @@ export const MondayEventSchema = t.Object({
 
 export const ChallengeSchema = t.Object({
   challenge: t.String(),
-});
+}, { additionalProperties: true });
 
-export const WebhookBodySchema = t.Union([
-  ChallengeSchema,
-  t.Object({
-    event: MondayEventSchema,
-  }),
-]);
+export const WebhookBodySchema = t.Any();
 
 export const SimulateBodySchema = t.Object({
   scenario: t.String(),

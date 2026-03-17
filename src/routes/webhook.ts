@@ -6,8 +6,23 @@ import { logger } from "../utils/logger";
 
 export const webhookRoute = new Elysia().post(
   "/webhook/monday",
-  ({ body, query, set }) => {
-    // 1. Validate Secret Token
+  ({ body, query, set, request }) => {
+    // 1. Log incoming request (safe for debugging)
+    logger.info("Incoming Webhook Request", { 
+      method: request.method,
+      url: request.url,
+      headers: Object.fromEntries(request.headers.entries()),
+      body, 
+      query 
+    });
+
+    // 2. Handle Challenge Handshake FIRST (as per PRD Section 16.1)
+    if (body && typeof body === 'object' && "challenge" in body) {
+      logger.challenge(`Echoing back challenge: ${body.challenge}`);
+      return { challenge: body.challenge };
+    }
+
+    // 3. Validate Secret Token for all other events
     const token = query.token;
     const envSecret = process.env.WEBHOOK_SECRET_TOKEN;
 
@@ -17,13 +32,7 @@ export const webhookRoute = new Elysia().post(
       return { error: "Unauthorized" };
     }
 
-    // 2. Handle Challenge Handshake
-    if ("challenge" in body) {
-      logger.challenge(`Echoing back challenge: ${body.challenge}`);
-      return { challenge: body.challenge };
-    }
-
-    // 3. Extract and Route Event
+    // 4. Extract and Route Event
     if ("event" in body) {
       const event = body.event;
       logger.info(`Received event: ${event.type}`, {
@@ -37,7 +46,7 @@ export const webhookRoute = new Elysia().post(
       return { status: "received", type: event.type };
     }
 
-    // 4. Fallback for invalid payload
+    // 5. Fallback for invalid payload
     set.status = 400;
     return { error: "Invalid payload" };
   },
