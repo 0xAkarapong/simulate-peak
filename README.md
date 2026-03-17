@@ -62,4 +62,4 @@ This project is configured to be deployed as a Vercel Serverless Function using 
     - `MONDAY_API_TOKEN`: Your Monday.com API token.
 4.  **Deploy!** Vercel will automatically detect the configuration and deploy the app.
 
-The project uses a `vercel.json` rewrite to route all traffic to the Elysia app defined in `src/index.ts` via `api/index.ts`.
+The project uses a `vercel.json` rewrite to route all traffic to the Elysia app defined in `index.ts` in the root directory.

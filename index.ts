@@ -1,13 +1,14 @@
 import { Elysia } from "elysia";
-import { webhookRoute } from "./routes/webhook";
-import { simulateRoute } from "./routes/simulate";
-import { logger } from "./utils/logger";
+import { webhookRoute } from "./src/routes/webhook";
+import { simulateRoute } from "./src/routes/simulate";
+import { logger } from "./src/utils/logger";
 
 export const PORT = Number(process.env.PORT ?? 3000);
 
 const startTime = Date.now();
 
 const app = new Elysia()
+  .get("/", () => "Monday Webhook Receiver is running!")
   .use(webhookRoute)
   .use(simulateRoute)
   .get("/health", () => {
